@@ -1,0 +1,18 @@
+{
+  "name": "headershield",
+  "version": "1.0.0",
+  "description": "Auditoria defensiva de cabeçalhos HTTP e certificados TLS",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "bin": { "headershield": "./dist/cli.js" },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "start": "node dist/server.js",
+    "test": "npm run build && node --test tests/*.test.cjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.3"
+  }
+}

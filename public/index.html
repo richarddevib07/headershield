@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Auditoria defensiva de cabeçalhos de segurança HTTP e certificados TLS.">
+  <title>HeaderShield · Auditoria HTTP &amp; TLS</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="/"><img src="/icon.svg" width="38" height="38" alt=""><span>Header<strong>Shield</strong><small>SEGURANÇA WEB</small></span></a>
+      <a class="github" href="https://github.com/richarddevib07/headershield" rel="noopener noreferrer">Código no GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <p class="eyebrow"><span class="dot"></span> FERRAMENTA DE AUDITORIA DEFENSIVA</p>
+      <h1 id="title">Auditoria de<br><em>segurança web.</em></h1>
+      <p class="intro">Analise cabeçalhos HTTP e certificados TLS de um domínio público. Receba uma nota de A+ a F e recomendações práticas em português.</p>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 330 246" fill="none">
+          <defs><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0v22" stroke="#253a34"/></pattern></defs>
+          <rect x="2" y="2" width="326" height="242" rx="18" fill="url(#grid)"/>
+          <circle cx="165" cy="123" r="88" stroke="#284138" stroke-dasharray="4 6"/>
+          <circle cx="165" cy="123" r="67" stroke="#36574a"/>
+          <path d="M165 63l50 20v32c0 37-19 53-50 68-31-15-50-31-50-68V83l50-20Z" fill="#132b23" stroke="#71eda3" stroke-width="2"/>
+          <path d="m146 121 13 13 25-27" stroke="#71eda3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M26 72h53m-53 9h31m188 82h50m-35 9h35M165 18v14m0 182v14" stroke="#527d68" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="232" cy="123" r="4" fill="#71eda3"/><circle cx="77" cy="123" r="3" fill="#71eda3"/>
+        </svg>
+        <span>HTTP / TLS</span><span>01 · CHECK</span>
+      </div>
+    </section>
+    <section class="panel scan" aria-labelledby="scan-title">
+      <div class="section-heading"><span class="index">01</span><h2 id="scan-title">Nova auditoria</h2></div>
+      <form id="audit-form">
+        <label for="domain">Domínio ou URL pública</label>
+        <div class="entry">
+          <input id="domain" name="domain" placeholder="ex.: example.com" required maxlength="2048" autocomplete="off" spellcheck="false" autocapitalize="off">
+          <button id="submit" class="primary" type="submit">Auditar domínio <span aria-hidden="true">→</span></button>
+        </div>
+      </form>
+      <div class="shortcuts"><span>Teste com:</span><button type="button" data-domain="github.com">github.com</button><button type="button" data-domain="cloudflare.com">cloudflare.com</button><button type="button" data-domain="example.com">example.com</button></div>
+      <div id="history" class="shortcuts history" hidden></div>
+      <p id="status" class="message" role="status" hidden></p>
+    </section>
+
+    <section id="results" class="results" aria-label="Resultado da auditoria" hidden>
+      <article class="panel summary">
+        <div class="section-heading"><span class="index">02</span><h2>Resultado</h2><button class="button export" id="export" type="button">Exportar JSON ↓</button></div>
+        <div class="grade-line"><div id="grade" class="grade"></div><div class="grade-meta"><h3 id="target"></h3><p id="http-meta"></p><label id="score-label" for="score"></label><progress id="score" max="100"></progress></div></div>
+        <details id="redirects" hidden><summary>Ver redirecionamentos</summary><ol id="redirect-list"></ol></details>
+      </article>
+      <article class="panel">
+        <div class="section-heading"><span class="index">03</span><h2>Certificado e protocolo TLS</h2></div>
+        <dl class="tls" id="tls"></dl>
+      </article>
+      <article class="panel">
+        <div class="section-heading"><span class="index">04</span><h2>Cabeçalhos de segurança</h2></div>
+        <div id="headers" class="findings"></div>
+      </article>
+      <article class="panel">
+        <div class="section-heading"><span class="index">05</span><h2>Recomendações</h2></div>
+        <div id="tips" class="findings"></div>
+      </article>
+    </section>
+
+    <section id="overview" class="overview" aria-label="O que a auditoria verifica">
+      <article><span class="index">HTTP</span><h2>Cabeçalhos</h2><p>CSP, HSTS, proteção contra frames e políticas entre origens.</p></article>
+      <article><span class="index">TLS</span><h2>Certificado</h2><p>Protocolo negociado, emissor e dias restantes até a expiração.</p></article>
+      <article><span class="index">A+</span><h2>Nota e correções</h2><p>Pontuação de 0 a 100, com exemplos de configuração.</p></article>
+    </section>
+  </main>
+  <footer class="wrap footer"><span>HeaderShield · auditoria defensiva</span><span>Somente destinos públicos</span></footer>
+</body>
+</html>
